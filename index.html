@@ -1,0 +1,2885 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a3a1a">
+    <meta name="description" content="FAG AgroApp - Gestao agropecuaria para agricultores">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="icon" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <title>FAG AgroApp</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --verde-escuro: #1a3a1a;
+            --verde-medio: #2d5a2d;
+            --verde-claro: #4a7c4a;
+            --verde-accent: #6b9b6b;
+            --branco: #ffffff;
+            --cinza-claro: #f5f5f5;
+            --cinza-medio: #e0e0e0;
+            --vermelho: #c62828;
+            --vermelho-claro: #ffcdd2;
+            --amarelo: #f9a825;
+            --laranja: #ef6c00;
+        }
+
+        body {
+            background: var(--cinza-claro);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ==================== TELA DE LOGIN ==================== */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(180deg, var(--verde-escuro) 0%, var(--verde-escuro) 60%, var(--verde-medio) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-bg-art {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 40%;
+            background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.3) 100%);
+            pointer-events: none;
+        }
+
+        .login-bg-art::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 150px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%231a3a1a' fill-opacity='0.3' d='M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,208C1248,224,1344,192,1392,176L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E") no-repeat bottom;
+            background-size: cover;
+        }
+
+        .login-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo-icon {
+            width: 100px;
+            height: 100px;
+            background: var(--verde-claro);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .logo-icon svg {
+            width: 60px;
+            height: 60px;
+            fill: var(--branco);
+        }
+
+        .logo-section h1 {
+            color: var(--branco);
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .logo-section h1 span {
+            color: var(--verde-accent);
+        }
+
+        .logo-section p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.95rem;
+            margin-top: 8px;
+        }
+
+        .form-card {
+            background: var(--branco);
+            padding: 30px 25px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+        }
+
+        .form-card h2 {
+            color: var(--verde-escuro);
+            text-align: center;
+            margin-bottom: 8px;
+            font-size: 1.4rem;
+        }
+
+        .form-card .subtitle {
+            color: #666;
+            text-align: center;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #555;
+            font-weight: 500;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper svg {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            fill: #999;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 14px 14px 14px 44px;
+            border: 2px solid var(--cinza-medio);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--branco);
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: var(--verde-claro);
+            box-shadow: 0 0 0 3px rgba(74, 124, 74, 0.15);
+        }
+
+        .input-group select {
+            padding-left: 14px;
+            cursor: pointer;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #666;
+            cursor: pointer;
+        }
+
+        .checkbox-group a {
+            color: var(--verde-claro);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 5px;
+        }
+
+        .btn-primary {
+            background: var(--verde-escuro);
+            color: var(--branco);
+        }
+
+        .btn-primary:hover {
+            background: var(--verde-medio);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(26, 58, 26, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--verde-escuro);
+            border: 2px solid var(--verde-escuro);
+            margin-top: 12px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--verde-escuro);
+            color: var(--branco);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+            color: #999;
+            font-size: 0.85rem;
+        }
+
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--cinza-medio);
+        }
+
+        .divider span {
+            padding: 0 15px;
+        }
+
+        .link-text {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .link-text a {
+            color: var(--verde-escuro);
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .link-text a:hover {
+            text-decoration: underline;
+        }
+
+        /* ==================== DASHBOARD ==================== */
+        .dashboard {
+            min-height: 100vh;
+            background: var(--cinza-claro);
+            padding-bottom: 80px;
+        }
+
+        .header {
+            background: var(--verde-escuro);
+            padding: 15px 20px;
+            color: var(--branco);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-logo {
+            width: 40px;
+            height: 40px;
+            background: var(--verde-claro);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-logo svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--branco);
+        }
+
+        .header h1 {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .header h1 span {
+            color: var(--verde-accent);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-user {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: var(--branco);
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .logout-btn svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        /* Welcome Banner */
+        .welcome-banner {
+            background: var(--verde-escuro);
+            padding: 20px;
+            color: var(--branco);
+        }
+
+        .welcome-banner h2 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .welcome-banner p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            padding: 20px;
+            margin-top: -30px;
+        }
+
+        .quick-action {
+            background: var(--branco);
+            border-radius: 16px;
+            padding: 20px 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quick-action:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .quick-action.active {
+            background: var(--verde-escuro);
+            color: var(--branco);
+        }
+
+        .quick-action-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--cinza-claro);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quick-action.active .quick-action-icon {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .quick-action-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: var(--verde-escuro);
+        }
+
+        .quick-action.active .quick-action-icon svg {
+            fill: var(--branco);
+        }
+
+        .quick-action span {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .quick-action.active span {
+            color: var(--branco);
+        }
+
+        /* Stats Summary */
+        .stats-summary {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            padding: 0 20px 20px;
+        }
+
+        .stat-card {
+            background: var(--branco);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .stat-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .stat-card-title {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .stat-card-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--verde-escuro);
+        }
+
+        .stat-card-unit {
+            font-size: 0.9rem;
+            color: #999;
+            font-weight: 400;
+        }
+
+        /* Content Area */
+        .content {
+            padding: 20px;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .section-title h3 {
+            color: var(--verde-escuro);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title h3 svg {
+            width: 22px;
+            height: 22px;
+            fill: var(--verde-escuro);
+        }
+
+        .btn-add {
+            background: var(--verde-escuro);
+            color: var(--branco);
+            border: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-add:hover {
+            background: var(--verde-medio);
+        }
+
+        .btn-add svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        /* Card Base */
+        .card {
+            background: var(--branco);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        /* Animals Grid */
+        .animals-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .animal-card {
+            background: var(--branco);
+            border-radius: 14px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            border: 1px solid var(--cinza-medio);
+            position: relative;
+        }
+
+        .animal-card.vaccine-pending {
+            border-left: 4px solid var(--vermelho);
+        }
+
+        .animal-avatar {
+            width: 55px;
+            height: 55px;
+            background: var(--cinza-claro);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .animal-avatar svg {
+            width: 32px;
+            height: 32px;
+            fill: var(--verde-escuro);
+        }
+
+        .animal-info {
+            flex: 1;
+        }
+
+        .animal-info h4 {
+            color: var(--verde-escuro);
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .animal-info p {
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        .animal-meta {
+            display: flex;
+            gap: 15px;
+            margin-top: 6px;
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .animal-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .animal-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .btn-icon svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .btn-edit {
+            background: var(--cinza-claro);
+        }
+
+        .btn-edit svg {
+            fill: #666;
+        }
+
+        .btn-edit:hover {
+            background: var(--verde-claro);
+        }
+
+        .btn-edit:hover svg {
+            fill: var(--branco);
+        }
+
+        .btn-delete {
+            background: var(--vermelho-claro);
+        }
+
+        .btn-delete svg {
+            fill: var(--vermelho);
+        }
+
+        .btn-delete:hover {
+            background: var(--vermelho);
+        }
+
+        .btn-delete:hover svg {
+            fill: var(--branco);
+        }
+
+        /* Vaccine Badge */
+        .vaccine-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .vaccine-ok {
+            background: #c8e6c9;
+            color: #2e7d32;
+        }
+
+        .vaccine-pending-badge {
+            background: var(--vermelho-claro);
+            color: var(--vermelho);
+        }
+
+        /* Milk Production */
+        .milk-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .milk-stat {
+            background: linear-gradient(135deg, var(--verde-escuro) 0%, var(--verde-medio) 100%);
+            color: var(--branco);
+            padding: 18px 15px;
+            border-radius: 14px;
+            text-align: center;
+        }
+
+        .milk-stat h3 {
+            font-size: 1.6rem;
+            margin-bottom: 4px;
+        }
+
+        .milk-stat p {
+            font-size: 0.8rem;
+            opacity: 0.85;
+        }
+
+        /* Table */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th, .data-table td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--cinza-medio);
+        }
+
+        .data-table th {
+            background: var(--verde-escuro);
+            color: var(--branco);
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .data-table th:first-child {
+            border-radius: 10px 0 0 0;
+        }
+
+        .data-table th:last-child {
+            border-radius: 0 10px 0 0;
+        }
+
+        .data-table td {
+            font-size: 0.9rem;
+            color: #444;
+        }
+
+        .data-table tr:hover {
+            background: var(--cinza-claro);
+        }
+
+        /* Chart */
+        .chart-container {
+            padding: 10px 0;
+        }
+
+        .chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            height: 200px;
+            padding: 20px 0;
+            overflow-x: auto;
+        }
+
+        .chart-bar-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 50px;
+        }
+
+        .chart-bar {
+            width: 35px;
+            background: linear-gradient(180deg, var(--verde-claro) 0%, var(--verde-escuro) 100%);
+            border-radius: 6px 6px 0 0;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .chart-bar:hover {
+            opacity: 0.85;
+        }
+
+        .chart-bar-value {
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--verde-escuro);
+            white-space: nowrap;
+        }
+
+        .chart-bar-label {
+            margin-top: 8px;
+            font-size: 0.7rem;
+            color: #666;
+        }
+
+        /* Racao Section */
+        .racao-card {
+            background: linear-gradient(135deg, var(--amarelo) 0%, var(--laranja) 100%);
+            color: var(--branco);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .racao-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .racao-card p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .racao-item {
+            background: var(--branco);
+            border-radius: 14px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            border: 1px solid var(--cinza-medio);
+        }
+
+        .racao-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--amarelo) 0%, var(--laranja) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .racao-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: var(--branco);
+        }
+
+        .racao-info {
+            flex: 1;
+        }
+
+        .racao-info h4 {
+            color: var(--verde-escuro);
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .racao-info p {
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        .racao-stock {
+            text-align: right;
+        }
+
+        .racao-stock-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--verde-escuro);
+        }
+
+        .racao-stock-label {
+            font-size: 0.75rem;
+            color: #888;
+        }
+
+        .stock-low {
+            color: var(--vermelho);
+        }
+
+        .stock-ok {
+            color: var(--verde-claro);
+        }
+
+        /* Profile */
+        .profile-header {
+            background: linear-gradient(135deg, var(--verde-escuro) 0%, var(--verde-medio) 100%);
+            padding: 30px 20px;
+            border-radius: 16px;
+            color: var(--branco);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .profile-avatar {
+            width: 90px;
+            height: 90px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 2.5rem;
+            border: 4px solid rgba(255,255,255,0.3);
+        }
+
+        .profile-header h2 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+        }
+
+        .profile-header p {
+            opacity: 0.85;
+            font-size: 0.95rem;
+        }
+
+        .profile-info {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .profile-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: var(--cinza-claro);
+            border-radius: 12px;
+        }
+
+        .profile-item-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .profile-item-value {
+            color: var(--verde-escuro);
+            font-weight: 600;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .profile-stat {
+            background: linear-gradient(135deg, var(--verde-escuro) 0%, var(--verde-medio) 100%);
+            color: var(--branco);
+            padding: 18px;
+            border-radius: 14px;
+            text-align: center;
+        }
+
+        .profile-stat h3 {
+            font-size: 1.6rem;
+            margin-bottom: 4px;
+        }
+
+        .profile-stat p {
+            font-size: 0.8rem;
+            opacity: 0.85;
+        }
+
+        .profile-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-profile {
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-profile svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .btn-profile-edit {
+            background: var(--verde-escuro);
+            color: var(--branco);
+        }
+
+        .btn-profile-export {
+            background: var(--verde-claro);
+            color: var(--branco);
+        }
+
+        .btn-profile-delete {
+            background: var(--vermelho);
+            color: var(--branco);
+        }
+
+        .btn-profile:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal {
+            background: var(--branco);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 420px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlide 0.3s ease;
+        }
+
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            background: var(--verde-escuro);
+            color: var(--branco);
+            padding: 20px;
+            border-radius: 20px 20px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 1.1rem;
+        }
+
+        .modal-close {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: var(--branco);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .modal-body .input-group input,
+        .modal-body .input-group select {
+            padding-left: 14px;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--branco);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0 15px;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px 15px;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .nav-item svg {
+            width: 24px;
+            height: 24px;
+            fill: #888;
+            transition: fill 0.3s;
+        }
+
+        .nav-item span {
+            font-size: 0.7rem;
+            color: #888;
+            font-weight: 500;
+        }
+
+        .nav-item.active {
+            background: rgba(26, 58, 26, 0.1);
+        }
+
+        .nav-item.active svg {
+            fill: var(--verde-escuro);
+        }
+
+        .nav-item.active span {
+            color: var(--verde-escuro);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #888;
+        }
+
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            fill: var(--cinza-medio);
+            margin-bottom: 15px;
+        }
+
+        .empty-state p {
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .quick-actions {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .milk-summary {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .header-user {
+                display: none;
+            }
+        }
+
+        /* Search */
+        .search-box {
+            padding: 0 20px 15px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 14px 14px 44px;
+            border: 2px solid var(--cinza-medio);
+            border-radius: 12px;
+            font-size: 1rem;
+            background: var(--branco);
+            position: relative;
+        }
+
+        .search-wrapper {
+            position: relative;
+        }
+
+        .search-wrapper svg {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            fill: #999;
+        }
+
+        /* Trend indicators */
+        .trend-up {
+            color: #2e7d32;
+            font-weight: 600;
+        }
+
+        .trend-down {
+            color: var(--vermelho);
+            font-weight: 600;
+        }
+
+        .trend-neutral {
+            color: #888;
+        }
+
+        .logo-icon img {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .header-logo {
+            width: 40px;
+            height: 40px;
+        }
+
+        .header-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- ==================== TELA DE LOGIN ==================== -->
+    <div id="loginScreen" class="login-container">
+        <div class="login-bg-art"></div>
+        <div class="login-content">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <img src="logo.png" alt="Logo">
+                </div>
+                <h1>FAG <span>AgroApp</span></h1>
+                <p>Tecnologia que fortalece o pequeno produtor rural.</p>
+            </div>
+
+            <div class="form-card">
+                <div id="loginForm">
+                    <h2>Bem-vindo!</h2>
+                    <p class="subtitle">Faça login para acessar sua conta</p>
+                    
+                    <div class="input-group">
+                        <label>CPF</label>
+                        <div class="input-wrapper">
+                            <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                            <input type="text" id="loginCpf" placeholder="000.000.000-00" maxlength="14">
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Senha</label>
+                        <div class="input-wrapper">
+                            <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+                            <input type="password" id="loginPassword" placeholder="Digite sua senha">
+                        </div>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <label>
+                            <input type="checkbox"> Lembrar-me
+                        </label>
+                        <a href="#">Esqueci minha senha</a>
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="login()">Entrar</button>
+
+                    <div class="divider"><span>ou</span></div>
+                    
+                    <button class="btn btn-secondary" onclick="showRegister()">Criar nova conta</button>
+                </div>
+
+                <div id="registerForm" class="hidden">
+                    <h2>Criar Conta</h2>
+                    <p class="subtitle">Preencha os dados para se cadastrar</p>
+                    
+                    <div class="input-group">
+                        <label>CPF</label>
+                        <div class="input-wrapper">
+                            <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                            <input type="text" id="regCpf" placeholder="000.000.000-00" maxlength="14">
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Nome Completo</label>
+                        <div class="input-wrapper">
+                            <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                            <input type="text" id="regName" placeholder="Seu nome completo">
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Idade</label>
+                        <div class="input-wrapper">
+                            <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM9 10H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm-8 4H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2z"/></svg>
+                            <input type="number" id="regAge" placeholder="Sua idade" min="1" max="120">
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Sitio/Fazenda</label>
+                        <div class="input-wrapper">
+                            <svg viewBox="0 0 24 24"><path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3zm5 15h-2v-6H9v6H7v-7.81l5-4.5 5 4.5V18z"/></svg>
+                            <input type="text" id="regFarm" placeholder="Nome do sitio ou fazenda">
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Cidade</label>
+                        <div class="input-wrapper">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                            <input type="text" id="regCity" placeholder="Sua cidade">
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Senha</label>
+                        <div class="input-wrapper">
+                            <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+                            <input type="password" id="regPassword" placeholder="Crie uma senha">
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="register()">Criar Conta</button>
+                    <p class="link-text">Ja tem conta? <a onclick="showLogin()">Entrar</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== DASHBOARD ==================== -->
+    <div id="dashboard" class="dashboard hidden">
+        <header class="header">
+            <div class="header-left">
+                <div class="header-logo">
+                    <img src="logo.png" alt="Logo AgroApp">
+                </div>
+                <div>
+                    <h1>FAG <span>AgroApp</span></h1>
+                </div>
+            </div>
+            <div class="header-right">
+                <span class="header-user" id="welcomeUser">Bem-vindo!</span>
+                <button class="logout-btn" onclick="logout()">
+                    <svg viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
+                    Sair
+                </button>
+            </div>
+        </header>
+
+        <div class="welcome-banner">
+            <h2 id="welcomeBannerText">Olá, Produtor!</h2>
+            <p>Gerencie seu rebanho com facilidade</p>
+        </div>
+
+        <div class="quick-actions">
+            <button class="quick-action active" onclick="showSection('animals')">
+                <div class="quick-action-icon">
+                    <svg viewBox="0 0 24 24"><path d="M18.5 3H6c-1.1 0-2 .9-2 2v5.71c0 3.83 2.95 7.18 6.78 7.29 3.96.12 7.22-3.06 7.22-7v-6c0-1.1-.9-2-2-2zm-9 11c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm5-2c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM4 21h16v-2H4v2z"/></svg>
+                </div>
+                <span>Rebanho</span>
+            </button>
+            <button class="quick-action" onclick="showSection('milk')">
+                <div class="quick-action-icon">
+                    <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/><circle cx="12" cy="11" r="3"/></svg>
+                </div>
+                <span>Produção de Leite</span>
+            </button>
+            <button class="quick-action" onclick="showSection('weight')">
+                <div class="quick-action-icon">
+                    <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+                </div>
+                <span>Histórico de Peso</span>
+            </button>
+            <button class="quick-action" onclick="showSection('vaccines')">
+                <div class="quick-action-icon">
+                    <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-1.99.9-1.99 2L3 19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 11h-4v4h-4v-4H6v-4h4V6h4v4h4v4z"/></svg>
+                </div>
+                <span>Vacinação</span>
+            </button>
+        </div>
+
+        <div class="stats-summary">
+            <div class="stat-card">
+                <div class="stat-card-header">
+                    <span class="stat-card-title">Total de Cabras</span>
+                </div>
+                <div class="stat-card-value" id="totalAnimals">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-header">
+                    <span class="stat-card-title">Produção Media (dia)</span>
+                </div>
+                <div class="stat-card-value" id="avgProduction">0<span class="stat-card-unit">L</span></div>
+            </div>
+        </div>
+
+        <main class="content">
+            <!-- Secao Animais/Rebanho -->
+            <section id="animalsSection">
+                <div class="section-title">
+                    <h3>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M7 12c0-3 2-5 5-5s5 2 5 5"/>
+                          <path d="M5 12h14"/>
+                          <path d="M8 17v-5"/>
+                          <path d="M16 17v-5"/>
+                           <path d="M9 6l-2-2"/>
+                          <path d="M15 6l2-2"/>
+                        </svg>
+                        Meu Rebanho
+                    </h3>
+                    <button class="btn-add" onclick="openAnimalModal()">
+                        <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                        Nova Cabra
+                    </button>
+                </div>
+
+                <div class="search-box">
+                    <div class="search-wrapper">
+                        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                        <input type="text" class="search-input" placeholder="Buscar cabra..." id="searchAnimal" onkeyup="filterAnimals()">
+                    </div>
+                </div>
+
+                <div id="animalsList" class="animals-grid"></div>
+            </section>
+
+            <!-- Secao Vacinas -->
+            <section id="vaccinesSection" class="hidden">
+                <div class="section-title">
+                    <h3>
+                        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-1.99.9-1.99 2L3 19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 11h-4v4h-4v-4H6v-4h4V6h4v4h4v4z"/></svg>
+                        Controle de Vacinas
+                    </h3>
+                </div>
+                <div id="vaccinesList" class="animals-grid"></div>
+            </section>
+
+            <!-- Secao Produção de Leite -->
+            <section id="milkSection" class="hidden">
+                <div class="section-title">
+                    <h3>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M8 3h8"/>
+                            <path d="M9 3v4l-2 3v8h10v-8l-2-3V3"/>
+                            <path d="M12 11c-1.5 2-2 3-2 4a2 2 0 0 0 4 0c0-1-0.5-2-2-4z"/>
+                        </svg>
+                        Produção de Leite
+                    </h3>
+                    <button class="btn-add" onclick="openMilkModal()">
+                        <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                        Registrar
+                    </button>
+                </div>
+
+                <div class="milk-summary">
+                    <div class="milk-stat">
+                        <h3 id="todayMilk">0L</h3>
+                        <p>Hoje</p>
+                    </div>
+                    <div class="milk-stat">
+                        <h3 id="weekMilk">0L</h3>
+                        <p>Esta Semana</p>
+                    </div>
+                    <div class="milk-stat">
+                        <h3 id="monthMilk">0L</h3>
+                        <p>Este Mês</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4 style="margin-bottom: 15px; color: var(--verde-escuro);">Produção por Animal</h4>
+                    <div style="overflow-x: auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Animal</th>
+                                    <th>Último Registro</th>
+                                    <th>Litros</th>
+                                    <th>Total Mês</th>
+                                </tr>
+                            </thead>
+                            <tbody id="milkTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Secao Historico de Peso -->
+            <section id="weightSection" class="hidden">
+                <div class="section-title">
+                    <h3>
+                        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6z"/></svg>
+                        Histórico de Peso
+                    </h3>
+                    <button class="btn-add" onclick="openWeightModal()">
+                        <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                        Registrar
+                    </button>
+                </div>
+
+                <div class="card">
+                    <h4 style="margin-bottom: 15px; color: var(--verde-escuro);">Evolução do Peso (kg)</h4>
+                    <div class="chart-container">
+                        <div class="chart" id="weightChart"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4 style="margin-bottom: 15px; color: var(--verde-escuro);">Registros Recentes</h4>
+                    <div style="overflow-x: auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Animal</th>
+                                    <th>Data</th>
+                                    <th>Peso</th>
+                                    <th>Variação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="weightTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Secao Racao -->
+            <section id="racaoSection" class="hidden">
+                <div class="section-title">
+                    <h3>
+                        <svg viewBox="0 0 24 24"><path d="M18.06 22.99h1.66c.84 0 1.53-.64 1.63-1.46L23 5.05l-5 2v5.87c0 .67-.39 1.24-.96 1.53l-3.55 1.77c-.57.29-.96.86-.96 1.53v4.91c0 .16.11.31.27.35.32.08.64-.15.64-.48V17.8l4.61-2.31c.38-.18.61-.55.61-.97V7.39l2.33-.93-.67 15.04c-.03.63-.54 1.11-1.17 1.11h-1.66c-.63 0-1.14-.48-1.17-1.11l-.45-9.76c-.02-.48-.38-.87-.86-.92l-4.69-.5c-.57-.06-1.09.34-1.19.9l-.8 4.49c-.1.57.26 1.12.83 1.24l3.48.76v4.18c0 .63-.51 1.14-1.14 1.14H9c-.63 0-1.14-.51-1.14-1.14v-4.48l-4.65-1.02c-.55-.12-.91-.66-.81-1.22l.81-4.55c.1-.55.62-.94 1.18-.88l4.69.5c.56.06.97.54.94 1.1l-.51 10.97c-.03.63.47 1.15 1.1 1.18l.06.01h1.68c.84 0 1.53-.64 1.63-1.46l.06-1.36-1.19-4.75L12 15v-3l-3.5-1.75V8.5l5 2.5v3l1.5-.75 1.06 4.24.01.3z"/></svg>
+                        Controle de Ração
+                    </h3>
+                    <button class="btn-add" onclick="openRacaoModal()">
+                        <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                        Adicionar
+                    </button>
+                </div>
+
+                <div class="racao-card">
+                    <h4>
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                        Dica do Dia
+                    </h4>
+                    <p>Mantenha o estoque de ração sempre atualizado para garantir a alimentação adequada do seu rebanho. Cabras em lactação precisam de 2-3kg de ração por dia.</p>
+                </div>
+
+                <div id="racaoList"></div>
+            </section>
+
+            <!-- Secao Relatorio -->
+            <section id="reportSection" class="hidden">
+                <div class="section-title">
+                    <h3>
+                        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+                        Relatório Mensal
+                    </h3>
+                </div>
+
+                <div class="card">
+                    <h4 style="margin-bottom: 15px; color: var(--verde-escuro);">Produção de Leite por Mes</h4>
+                    <div class="chart-container">
+                        <div class="chart" id="monthlyChart"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4 style="margin-bottom: 15px; color: var(--verde-escuro);">Histórico de Produção</h4>
+                    <div style="overflow-x: auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Mês/Ano</th>
+                                    <th>Litros</th>
+                                    <th>Variação</th>
+                                    <th>Tendência</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Secao Perfil -->
+            <section id="profileSection" class="hidden">
+                <div class="profile-header">
+                    <div class="profile-avatar" id="profileAvatar">&#128104;&#8205;&#127806;</div>
+                    <h2 id="profileName">Nome do Usuário</h2>
+                    <p id="profileFarm">Sítio/Fazenda</p>
+                </div>
+
+                <div class="card">
+                    <h4 style="margin-bottom: 15px; color: var(--verde-escuro);">Informações Pessoais</h4>
+                    <div class="profile-info">
+                        <div class="profile-item">
+                            <span class="profile-item-label">CPF</span>
+                            <span class="profile-item-value" id="profileCpf">000.000.000-00</span>
+                        </div>
+                        <div class="profile-item">
+                            <span class="profile-item-label">Nome Completo</span>
+                            <span class="profile-item-value" id="profileFullName">Nome</span>
+                        </div>
+                        <div class="profile-item">
+                            <span class="profile-item-label">Idade</span>
+                            <span class="profile-item-value" id="profileAge">0 anos</span>
+                        </div>
+                        <div class="profile-item">
+                            <span class="profile-item-label">Sítio/Fazenda</span>
+                            <span class="profile-item-value" id="profileFarmName">Nome</span>
+                        </div>
+                        <div class="profile-item">
+                            <span class="profile-item-label">Cidade</span>
+                            <span class="profile-item-value" id="profileCity">Cidade</span>
+                        </div>
+                    </div>
+
+                    <div class="profile-stats">
+                        <div class="profile-stat">
+                            <h3 id="profileTotalAnimals">0</h3>
+                            <p>Animais</p>
+                        </div>
+                        <div class="profile-stat">
+                            <h3 id="profileTotalMilk">0L</h3>
+                            <p>Leite Total</p>
+                        </div>
+                        <div class="profile-stat">
+                            <h3 id="profileMonths">0</h3>
+                            <p>Meses Ativos</p>
+                        </div>
+                    </div>
+
+                    <div class="profile-actions">
+                        <button class="btn-profile btn-profile-edit" onclick="openEditProfileModal()">
+                            <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                            Editar Perfil
+                        </button>
+                        <button class="btn-profile btn-profile-export" onclick="exportData()">
+                            <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                            Exportar Dados
+                        </button>
+                        <button class="btn-profile btn-profile-delete" onclick="deleteAccount()">
+                            <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                            Excluir Conta
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" onclick="showSection('animals')">
+                <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                <span>Início</span>
+            </button>
+            <button class="nav-item" onclick="showSection('animals')">
+                <svg viewBox="0 0 24 24"><path d="M18.5 3H6c-1.1 0-2 .9-2 2v5.71c0 3.83 2.95 7.18 6.78 7.29 3.96.12 7.22-3.06 7.22-7v-6c0-1.1-.9-2-2-2z"/></svg>
+                <span>Rebanho</span>
+            </button>
+            <button class="nav-item" onclick="showSection('milk')">
+                <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/><circle cx="12" cy="11" r="3"/></svg>
+                <span>Leite</span>
+            </button>
+            <button class="nav-item" onclick="showSection('racao')">
+                <svg viewBox="0 0 24 24"><path d="M18.06 22.99h1.66c.84 0 1.53-.64 1.63-1.46L23 5.05l-5 2v5.87c0 .67-.39 1.24-.96 1.53l-3.55 1.77c-.57.29-.96.86-.96 1.53v4.91c0 .16.11.31.27.35.32.08.64-.15.64-.48V17.8l4.61-2.31V7.39l2.33-.93-.67 15.04c-.03.63-.54 1.11-1.17 1.11h-1.66c-.63 0-1.14-.48-1.17-1.11l-.45-9.76"/></svg>
+                <span>Ração</span>
+            </button>
+            <button class="nav-item" onclick="showSection('profile')">
+                <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                <span>Mais</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Modal Adicionar/Editar Animal -->
+    <div id="animalModal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="animalModalTitle">Nova Cabra</h3>
+                <button class="modal-close" onclick="closeAnimalModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editAnimalId">
+                <div class="input-group">
+                    <label>Nome do Animal</label>
+                    <input type="text" id="animalName" placeholder="Ex: Estrela">
+                </div>
+                <div class="input-group">
+                    <label>Brinco/Identificaçãoo</label>
+                    <input type="text" id="animalBrinco" placeholder="Ex: 001">
+                </div>
+                <div class="input-group">
+                    <label>Tipo</label>
+                    <select id="animalType">
+                        <option value="cabra">Cabra</option>
+                        <option value="bode">Bode</option>
+                        <option value="cabrito">Cabrito</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Idade (meses)</label>
+                    <input type="number" id="animalAge" placeholder="Ex: 24" min="0">
+                </div>
+                <div class="input-group">
+                    <label>Peso (kg)</label>
+                    <input type="number" id="animalWeight" placeholder="Ex: 45" min="0" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label>`Última Vacina</label>
+                    <input type="date" id="animalVaccine">
+                </div>
+                <div class="input-group">
+                    <label>Proxima Vacina</label>
+                    <input type="date" id="animalNextVaccine">
+                </div>
+                <button class="btn btn-primary" onclick="saveAnimal()">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Registrar Leite -->
+    <div id="milkModal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Registrar Produção de Leite</h3>
+                <button class="modal-close" onclick="closeMilkModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label>Animal</label>
+                    <select id="milkAnimal"></select>
+                </div>
+                <div class="input-group">
+                    <label>Data</label>
+                    <input type="date" id="milkDate">
+                </div>
+                <div class="input-group">
+                    <label>Quantidade (Litros)</label>
+                    <input type="number" id="milkAmount" placeholder="Ex: 2.5" min="0" step="0.1">
+                </div>
+                <button class="btn btn-primary" onclick="saveMilkRecord()">Registrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Registrar Peso -->
+    <div id="weightModal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Registrar Peso</h3>
+                <button class="modal-close" onclick="closeWeightModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label>Animal</label>
+                    <select id="weightAnimal"></select>
+                </div>
+                <div class="input-group">
+                    <label>Data</label>
+                    <input type="date" id="weightDate">
+                </div>
+                <div class="input-group">
+                    <label>Peso (kg)</label>
+                    <input type="number" id="weightAmount" placeholder="Ex: 45.5" min="0" step="0.1">
+                </div>
+                <button class="btn btn-primary" onclick="saveWeightRecord()">Registrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Racao -->
+    <div id="racaoModal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="racaoModalTitle">Adicionar Ração</h3>
+                <button class="modal-close" onclick="closeRacaoModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editRacaoId">
+                <div class="input-group">
+                    <label>Tipo de Ração</label>
+                    <select id="racaoType">
+                        <option value="Racao para Cabras Lactantes">Ração para Cabras Lactantes</option>
+                        <option value="Racao para Cabritos">Ração para Cabritos</option>
+                        <option value="Racao de Engorda">Ração de Engorda</option>
+                        <option value="Racao de Manutencao">Ração de Manutenção</option>
+                        <option value="Feno">Feno</option>
+                        <option value="Silagem">Silagem</option>
+                        <option value="Sal Mineral">Sal Mineral</option>
+                        <option value="Outro">Outro</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Nome/Marca</label>
+                    <input type="text" id="racaoName" placeholder="Ex: Nutricabra Premium">
+                </div>
+                <div class="input-group">
+                    <label>Quantidade em Estoque (kg)</label>
+                    <input type="number" id="racaoQuantity" placeholder="Ex: 50" min="0" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label>Estoque Mínimo (kg)</label>
+                    <input type="number" id="racaoMinStock" placeholder="Ex: 10" min="0" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label>Preço por kg (R$)</label>
+                    <input type="number" id="racaoPrice" placeholder="Ex: 3.50" min="0" step="0.01">
+                </div>
+                <button class="btn btn-primary" onclick="saveRacao()">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Editar Perfil -->
+    <div id="editProfileModal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Editar Perfil</h3>
+                <button class="modal-close" onclick="closeEditProfileModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label>Nome Completo</label>
+                    <input type="text" id="editProfileName" placeholder="Seu nome completo">
+                </div>
+                <div class="input-group">
+                    <label>Idade</label>
+                    <input type="number" id="editProfileAge" placeholder="Sua idade" min="1" max="120">
+                </div>
+                <div class="input-group">
+                    <label>Sítio/Fazenda</label>
+                    <input type="text" id="editProfileFarm" placeholder="Nome do sitio ou fazenda">
+                </div>
+                <div class="input-group">
+                    <label>Cidade</label>
+                    <input type="text" id="editProfileCity" placeholder="Sua cidade">
+                </div>
+                <button class="btn btn-primary" onclick="saveProfile()">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variavel global do usuario
+        let currentUser = null;
+
+        // Verificar login ao carregar
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedUser = localStorage.getItem('fagCurrentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showDashboard();
+            }
+
+            // Formatar CPF
+            document.getElementById('loginCpf').addEventListener('input', formatCpf);
+            document.getElementById('regCpf').addEventListener('input', formatCpf);
+        });
+
+        function formatCpf(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 11) value = value.slice(0, 11);
+            if (value.length > 9) {
+                value = value.replace(/(\d{3})(\d{3})(\d{3})(\d{1,2})/, '$1.$2.$3-$4');
+            } else if (value.length > 6) {
+                value = value.replace(/(\d{3})(\d{3})(\d{1,3})/, '$1.$2.$3');
+            } else if (value.length > 3) {
+                value = value.replace(/(\d{3})(\d{1,3})/, '$1.$2');
+            }
+            e.target.value = value;
+        }
+
+        // Funcoes de Login/Registro
+        function showLogin() {
+            document.getElementById('loginForm').classList.remove('hidden');
+            document.getElementById('registerForm').classList.add('hidden');
+        }
+
+        function showRegister() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('registerForm').classList.remove('hidden');
+        }
+
+        function login() {
+            const cpf = document.getElementById('loginCpf').value;
+            const password = document.getElementById('loginPassword').value;
+
+            if (!cpf || !password) {
+                alert('Preencha todos os campos!');
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem('fagUsers') || '{}');
+            const user = users[cpf];
+
+            if (!user || user.password !== password) {
+                alert('CPF ou senha incorretos!');
+                return;
+            }
+
+            currentUser = user;
+            localStorage.setItem('fagCurrentUser', JSON.stringify(user));
+            showDashboard();
+        }
+
+        function register() {
+            const cpf = document.getElementById('regCpf').value;
+            const name = document.getElementById('regName').value;
+            const age = document.getElementById('regAge').value;
+            const farm = document.getElementById('regFarm').value;
+            const city = document.getElementById('regCity').value;
+            const password = document.getElementById('regPassword').value;
+
+            if (!cpf || !name || !age || !farm || !city || !password) {
+                alert('Preencha todos os campos!');
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem('fagUsers') || '{}');
+            
+            if (users[cpf]) {
+                alert('CPF ja cadastrado!');
+                return;
+            }
+
+            const newUser = {
+                cpf,
+                name,
+                age: parseInt(age),
+                farm,
+                city,
+                password,
+                createdAt: new Date().toISOString()
+            };
+
+            users[cpf] = newUser;
+            localStorage.setItem('fagUsers', JSON.stringify(users));
+
+            // Inicializar dados do usuario
+            localStorage.setItem(`fagAnimals_${cpf}`, '[]');
+            localStorage.setItem(`fagMilkRecords_${cpf}`, '[]');
+            localStorage.setItem(`fagWeightRecords_${cpf}`, '[]');
+            localStorage.setItem(`fagRacao_${cpf}`, '[]');
+            localStorage.setItem(`fagMonthlyReport_${cpf}`, '[]');
+
+            currentUser = newUser;
+            localStorage.setItem('fagCurrentUser', JSON.stringify(newUser));
+            
+            alert('Conta criada com sucesso!');
+            showDashboard();
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('fagCurrentUser');
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('dashboard').classList.add('hidden');
+            document.getElementById('loginCpf').value = '';
+            document.getElementById('loginPassword').value = '';
+        }
+
+        function showDashboard() {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('dashboard').classList.remove('hidden');
+            document.getElementById('welcomeUser').textContent = `Ola, ${currentUser.name.split(' ')[0]}!`;
+            document.getElementById('welcomeBannerText').textContent = `Ola, ${currentUser.name.split(' ')[0]}!`;
+            
+            loadAnimals();
+            loadVaccines();
+            loadMilkProduction();
+            loadWeightHistory();
+            loadRacao();
+            loadReport();
+            loadProfile();
+            updateStats();
+        }
+
+        // Atualizar estatisticas
+        function updateStats() {
+            const animals = getAnimals();
+            const records = getMilkRecords();
+            
+            document.getElementById('totalAnimals').textContent = animals.length;
+            
+            // Calcular media diaria
+            const today = new Date().toISOString().split('T')[0];
+            const last7Days = [];
+            for (let i = 0; i < 7; i++) {
+                const date = new Date(Date.now() - i * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+                last7Days.push(date);
+            }
+            
+            const weekRecords = records.filter(r => last7Days.includes(r.date));
+            const avgDaily = weekRecords.length > 0 ? (weekRecords.reduce((sum, r) => sum + r.amount, 0) / 7).toFixed(1) : '0';
+            document.getElementById('avgProduction').innerHTML = `${avgDaily}<span class="stat-card-unit">L</span>`;
+        }
+
+        // Navegacao entre secoes
+        function showSection(section) {
+            const sections = ['animals', 'vaccines', 'milk', 'weight', 'racao', 'report', 'profile'];
+            const quickActions = document.querySelectorAll('.quick-action');
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            sections.forEach((s, i) => {
+                const el = document.getElementById(s + 'Section');
+                if (el) {
+                    if (s === section) {
+                        el.classList.remove('hidden');
+                    } else {
+                        el.classList.add('hidden');
+                    }
+                }
+            });
+
+            // Atualizar quick actions
+            quickActions.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('onclick')?.includes(section)) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Atualizar nav items
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('onclick')?.includes(section)) {
+                    item.classList.add('active');
+                }
+            });
+
+            // Atualizar dados da secao
+            if (section === 'vaccines') loadVaccines();
+            if (section === 'milk') loadMilkProduction();
+            if (section === 'weight') loadWeightHistory();
+            if (section === 'racao') loadRacao();
+            if (section === 'report') loadReport();
+            if (section === 'profile') loadProfile();
+        }
+
+        // Funcoes de Animais
+        function getAnimals() {
+            return JSON.parse(localStorage.getItem(`fagAnimals_${currentUser.cpf}`) || '[]');
+        }
+
+        function saveAnimals(animals) {
+            localStorage.setItem(`fagAnimals_${currentUser.cpf}`, JSON.stringify(animals));
+        }
+
+        function loadAnimals() {
+            const animals = getAnimals();
+            const container = document.getElementById('animalsList');
+
+            if (animals.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24"><path d="M18.5 3H6c-1.1 0-2 .9-2 2v5.71c0 3.83 2.95 7.18 6.78 7.29 3.96.12 7.22-3.06 7.22-7v-6c0-1.1-.9-2-2-2zm-9 11c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm5-2c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+                        <p>Nenhum animal cadastrado ainda.<br>Adicione sua primeira cabra!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = animals.map(animal => {
+                const isVaccinePending = animal.nextVaccine && new Date(animal.nextVaccine) <= new Date();
+                return `
+                    <div class="animal-card ${isVaccinePending ? 'vaccine-pending' : ''}">
+                        <div class="animal-avatar">
+                            <svg viewBox="0 0 24 24"><path d="M18.5 3H6c-1.1 0-2 .9-2 2v5.71c0 3.83 2.95 7.18 6.78 7.29 3.96.12 7.22-3.06 7.22-7v-6c0-1.1-.9-2-2-2zm-9 11c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm5-2c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+                        </div>
+                        <div class="animal-info">
+                            <h4>${animal.name}</h4>
+                            <p>Brinco: ${animal.brinco || 'N/A'}</p>
+                            <div class="animal-meta">
+                                <span>Idade: ${animal.age}m</span>
+                                <span>Peso: ${animal.weight}kg</span>
+                            </div>
+                        </div>
+                        <div class="animal-actions">
+                            <button class="btn-icon btn-edit" onclick="editAnimal('${animal.id}')">
+                                <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                            </button>
+                            <button class="btn-icon btn-delete" onclick="deleteAnimal('${animal.id}')">
+                                <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterAnimals() {
+            const search = document.getElementById('searchAnimal').value.toLowerCase();
+            const animals = getAnimals();
+            const filtered = animals.filter(a => 
+                a.name.toLowerCase().includes(search) || 
+                (a.brinco && a.brinco.toLowerCase().includes(search))
+            );
+            
+            const container = document.getElementById('animalsList');
+            
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                        <p>Nenhum animal encontrado.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(animal => {
+                const isVaccinePending = animal.nextVaccine && new Date(animal.nextVaccine) <= new Date();
+                return `
+                    <div class="animal-card ${isVaccinePending ? 'vaccine-pending' : ''}">
+                        <div class="animal-avatar">
+                            <svg viewBox="0 0 24 24"><path d="M18.5 3H6c-1.1 0-2 .9-2 2v5.71c0 3.83 2.95 7.18 6.78 7.29 3.96.12 7.22-3.06 7.22-7v-6c0-1.1-.9-2-2-2zm-9 11c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm5-2c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+                        </div>
+                        <div class="animal-info">
+                            <h4>${animal.name}</h4>
+                            <p>Brinco: ${animal.brinco || 'N/A'}</p>
+                            <div class="animal-meta">
+                                <span>Idade: ${animal.age}m</span>
+                                <span>Peso: ${animal.weight}kg</span>
+                            </div>
+                        </div>
+                        <div class="animal-actions">
+                            <button class="btn-icon btn-edit" onclick="editAnimal('${animal.id}')">
+                                <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                            </button>
+                            <button class="btn-icon btn-delete" onclick="deleteAnimal('${animal.id}')">
+                                <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openAnimalModal(editId = null) {
+            document.getElementById('animalModal').classList.remove('hidden');
+            document.getElementById('animalModalTitle').textContent = editId ? 'Editar Cabra' : 'Nova Cabra';
+            document.getElementById('editAnimalId').value = editId || '';
+
+            if (editId) {
+                const animals = getAnimals();
+                const animal = animals.find(a => a.id === editId);
+                if (animal) {
+                    document.getElementById('animalName').value = animal.name;
+                    document.getElementById('animalBrinco').value = animal.brinco || '';
+                    document.getElementById('animalType').value = animal.type;
+                    document.getElementById('animalAge').value = animal.age;
+                    document.getElementById('animalWeight').value = animal.weight;
+                    document.getElementById('animalVaccine').value = animal.lastVaccine || '';
+                    document.getElementById('animalNextVaccine').value = animal.nextVaccine || '';
+                }
+            } else {
+                document.getElementById('animalName').value = '';
+                document.getElementById('animalBrinco').value = '';
+                document.getElementById('animalType').value = 'cabra';
+                document.getElementById('animalAge').value = '';
+                document.getElementById('animalWeight').value = '';
+                document.getElementById('animalVaccine').value = '';
+                document.getElementById('animalNextVaccine').value = '';
+            }
+        }
+
+        function closeAnimalModal() {
+            document.getElementById('animalModal').classList.add('hidden');
+        }
+
+        function saveAnimal() {
+            const editId = document.getElementById('editAnimalId').value;
+            const name = document.getElementById('animalName').value;
+            const brinco = document.getElementById('animalBrinco').value;
+            const type = document.getElementById('animalType').value;
+            const age = document.getElementById('animalAge').value;
+            const weight = document.getElementById('animalWeight').value;
+            const lastVaccine = document.getElementById('animalVaccine').value;
+            const nextVaccine = document.getElementById('animalNextVaccine').value;
+
+            if (!name || !age || !weight) {
+                alert('Preencha os campos obrigatorios!');
+                return;
+            }
+
+            const animals = getAnimals();
+
+            if (editId) {
+                const index = animals.findIndex(a => a.id === editId);
+                if (index !== -1) {
+                    animals[index] = { ...animals[index], name, brinco, type, age: parseInt(age), weight: parseFloat(weight), lastVaccine, nextVaccine };
+                }
+            } else {
+                animals.push({
+                    id: Date.now().toString(),
+                    name,
+                    brinco,
+                    type,
+                    age: parseInt(age),
+                    weight: parseFloat(weight),
+                    lastVaccine,
+                    nextVaccine,
+                    createdAt: new Date().toISOString()
+                });
+            }
+
+            saveAnimals(animals);
+            loadAnimals();
+            updateStats();
+            closeAnimalModal();
+        }
+
+        function editAnimal(id) {
+            openAnimalModal(id);
+        }
+
+        function deleteAnimal(id) {
+            if (!confirm('Tem certeza que deseja remover este animal?')) return;
+            
+            let animals = getAnimals();
+            animals = animals.filter(a => a.id !== id);
+            saveAnimals(animals);
+            loadAnimals();
+            updateStats();
+        }
+
+        // Funcoes de Vacinas
+        function loadVaccines() {
+            const animals = getAnimals();
+            const container = document.getElementById('vaccinesList');
+
+            if (animals.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-1.99.9-1.99 2L3 19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 11h-4v4h-4v-4H6v-4h4V6h4v4h4v4z"/></svg>
+                        <p>Nenhum animal cadastrado.<br>Adicione animais para controlar vacinas.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const sorted = [...animals].sort((a, b) => {
+                if (!a.nextVaccine) return 1;
+                if (!b.nextVaccine) return -1;
+                return new Date(a.nextVaccine) - new Date(b.nextVaccine);
+            });
+
+            container.innerHTML = sorted.map(animal => {
+                const isVaccinePending = animal.nextVaccine && new Date(animal.nextVaccine) <= new Date();
+                const nextVaccineText = animal.nextVaccine 
+                    ? new Date(animal.nextVaccine).toLocaleDateString('pt-BR')
+                    : 'Nao definida';
+                const lastVaccineText = animal.lastVaccine
+                    ? new Date(animal.lastVaccine).toLocaleDateString('pt-BR')
+                    : 'Nunca vacinado';
+
+                return `
+                    <div class="animal-card ${isVaccinePending ? 'vaccine-pending' : ''}">
+                        <div class="animal-avatar">
+                            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-1.99.9-1.99 2L3 19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 11h-4v4h-4v-4H6v-4h4V6h4v4h4v4z"/></svg>
+                        </div>
+                        <div class="animal-info">
+                            <h4>${animal.name}</h4>
+                            <p>Ultima: ${lastVaccineText}</p>
+                            <div class="animal-meta">
+                                <span>Proxima: ${nextVaccineText}</span>
+                            </div>
+                            <span class="vaccine-badge ${isVaccinePending ? 'vaccine-pending-badge' : 'vaccine-ok'}" style="margin-top: 8px;">
+                                ${isVaccinePending ? 'VACINAR AGORA!' : 'Em dia'}
+                            </span>
+                        </div>
+                        <div class="animal-actions">
+                            <button class="btn-icon btn-edit" onclick="editAnimal('${animal.id}')">
+                                <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Funcoes de Producao de Leite
+        function getMilkRecords() {
+            return JSON.parse(localStorage.getItem(`fagMilkRecords_${currentUser.cpf}`) || '[]');
+        }
+
+        function saveMilkRecords(records) {
+            localStorage.setItem(`fagMilkRecords_${currentUser.cpf}`, JSON.stringify(records));
+        }
+
+        function loadMilkProduction() {
+            const animals = getAnimals();
+            const records = getMilkRecords();
+            
+            // Atualizar select do modal
+            const select = document.getElementById('milkAnimal');
+            select.innerHTML = animals.length === 0 
+                ? '<option value="">Nenhum animal cadastrado</option>'
+                : animals.map(a => `<option value="${a.id}">${a.name} (${a.brinco || 'S/B'})</option>`).join('');
+
+            // Calcular totais
+            const today = new Date().toISOString().split('T')[0];
+            const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+            const monthStart = new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString().split('T')[0];
+
+            const todayTotal = records.filter(r => r.date === today).reduce((sum, r) => sum + r.amount, 0);
+            const weekTotal = records.filter(r => r.date >= weekAgo).reduce((sum, r) => sum + r.amount, 0);
+            const monthTotal = records.filter(r => r.date >= monthStart).reduce((sum, r) => sum + r.amount, 0);
+
+            document.getElementById('todayMilk').textContent = todayTotal.toFixed(1) + 'L';
+            document.getElementById('weekMilk').textContent = weekTotal.toFixed(1) + 'L';
+            document.getElementById('monthMilk').textContent = monthTotal.toFixed(1) + 'L';
+
+            // Tabela de producao por animal
+            const tableBody = document.getElementById('milkTableBody');
+            
+            if (animals.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 30px;">Nenhum animal cadastrado</td></tr>';
+                return;
+            }
+
+            tableBody.innerHTML = animals.map(animal => {
+                const animalRecords = records.filter(r => r.animalId === animal.id);
+                const lastRecord = animalRecords.sort((a, b) => new Date(b.date) - new Date(a.date))[0];
+                const monthRecords = animalRecords.filter(r => r.date >= monthStart);
+                const monthTotal = monthRecords.reduce((sum, r) => sum + r.amount, 0);
+
+                return `
+                    <tr>
+                        <td><strong>${animal.name}</strong></td>
+                        <td>${lastRecord ? new Date(lastRecord.date).toLocaleDateString('pt-BR') : '-'}</td>
+                        <td>${lastRecord ? lastRecord.amount.toFixed(1) + 'L' : '-'}</td>
+                        <td><strong>${monthTotal.toFixed(1)}L</strong></td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openMilkModal() {
+            const animals = getAnimals();
+            if (animals.length === 0) {
+                alert('Cadastre animais antes de registrar producao!');
+                return;
+            }
+            document.getElementById('milkModal').classList.remove('hidden');
+            document.getElementById('milkDate').valueAsDate = new Date();
+            document.getElementById('milkAmount').value = '';
+        }
+
+        function closeMilkModal() {
+            document.getElementById('milkModal').classList.add('hidden');
+        }
+
+        function saveMilkRecord() {
+            const animalId = document.getElementById('milkAnimal').value;
+            const date = document.getElementById('milkDate').value;
+            const amount = parseFloat(document.getElementById('milkAmount').value);
+
+            if (!animalId || !date || !amount) {
+                alert('Preencha todos os campos!');
+                return;
+            }
+
+            const records = getMilkRecords();
+            records.push({
+                id: Date.now().toString(),
+                animalId,
+                date,
+                amount,
+                createdAt: new Date().toISOString()
+            });
+
+            saveMilkRecords(records);
+            updateMonthlyReport();
+            loadMilkProduction();
+            updateStats();
+            closeMilkModal();
+        }
+
+        // Funcoes de Historico de Peso
+        function getWeightRecords() {
+            return JSON.parse(localStorage.getItem(`fagWeightRecords_${currentUser.cpf}`) || '[]');
+        }
+
+        function saveWeightRecords(records) {
+            localStorage.setItem(`fagWeightRecords_${currentUser.cpf}`, JSON.stringify(records));
+        }
+
+        function loadWeightHistory() {
+            const animals = getAnimals();
+            const records = getWeightRecords();
+            
+            // Atualizar select do modal
+            const select = document.getElementById('weightAnimal');
+            select.innerHTML = animals.length === 0 
+                ? '<option value="">Nenhum animal cadastrado</option>'
+                : animals.map(a => `<option value="${a.id}">${a.name} (${a.brinco || 'S/B'})</option>`).join('');
+
+            // Grafico
+            const chartContainer = document.getElementById('weightChart');
+            const last10Records = records.slice(-10);
+            
+            if (last10Records.length === 0) {
+                chartContainer.innerHTML = `
+                    <div class="empty-state" style="width: 100%;">
+                        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+                        <p>Nenhum registro de peso.<br>Adicione o primeiro registro!</p>
+                    </div>
+                `;
+            } else {
+                const maxValue = Math.max(...last10Records.map(r => r.weight));
+                chartContainer.innerHTML = last10Records.map(item => {
+                    const height = maxValue > 0 ? (item.weight / maxValue) * 150 : 0;
+                    const animal = animals.find(a => a.id === item.animalId);
+                    return `
+                        <div class="chart-bar-container">
+                            <div class="chart-bar" style="height: ${Math.max(height, 5)}px;">
+                                <span class="chart-bar-value">${item.weight}kg</span>
+                            </div>
+                            <span class="chart-bar-label">${animal ? animal.name.substring(0, 6) : 'N/A'}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Tabela
+            const tableBody = document.getElementById('weightTableBody');
+            const recentRecords = [...records].reverse().slice(0, 10);
+            
+            if (recentRecords.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 30px;">Nenhum registro</td></tr>';
+                return;
+            }
+
+            tableBody.innerHTML = recentRecords.map((record, index) => {
+                const animal = animals.find(a => a.id === record.animalId);
+                const prevRecord = records.filter(r => r.animalId === record.animalId && r.date < record.date).pop();
+                let variation = '-';
+                let trendClass = 'trend-neutral';
+                
+                if (prevRecord) {
+                    const diff = record.weight - prevRecord.weight;
+                    variation = (diff >= 0 ? '+' : '') + diff.toFixed(1) + 'kg';
+                    trendClass = diff > 0 ? 'trend-up' : diff < 0 ? 'trend-down' : 'trend-neutral';
+                }
+
+                return `
+                    <tr>
+                        <td><strong>${animal ? animal.name : 'N/A'}</strong></td>
+                        <td>${new Date(record.date).toLocaleDateString('pt-BR')}</td>
+                        <td>${record.weight}kg</td>
+                        <td class="${trendClass}">${variation}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openWeightModal() {
+            const animals = getAnimals();
+            if (animals.length === 0) {
+                alert('Cadastre animais antes de registrar peso!');
+                return;
+            }
+            document.getElementById('weightModal').classList.remove('hidden');
+            document.getElementById('weightDate').valueAsDate = new Date();
+            document.getElementById('weightAmount').value = '';
+        }
+
+        function closeWeightModal() {
+            document.getElementById('weightModal').classList.add('hidden');
+        }
+
+        function saveWeightRecord() {
+            const animalId = document.getElementById('weightAnimal').value;
+            const date = document.getElementById('weightDate').value;
+            const weight = parseFloat(document.getElementById('weightAmount').value);
+
+            if (!animalId || !date || !weight) {
+                alert('Preencha todos os campos!');
+                return;
+            }
+
+            const records = getWeightRecords();
+            records.push({
+                id: Date.now().toString(),
+                animalId,
+                date,
+                weight,
+                createdAt: new Date().toISOString()
+            });
+
+            saveWeightRecords(records);
+            loadWeightHistory();
+            closeWeightModal();
+        }
+
+        // Funcoes de Racao
+        function getRacao() {
+            return JSON.parse(localStorage.getItem(`fagRacao_${currentUser.cpf}`) || '[]');
+        }
+
+        function saveRacaoData(racao) {
+            localStorage.setItem(`fagRacao_${currentUser.cpf}`, JSON.stringify(racao));
+        }
+
+        function loadRacao() {
+            const racao = getRacao();
+            const container = document.getElementById('racaoList');
+
+            if (racao.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24"><path d="M18.06 22.99h1.66c.84 0 1.53-.64 1.63-1.46L23 5.05l-5 2v5.87c0 .67-.39 1.24-.96 1.53l-3.55 1.77c-.57.29-.96.86-.96 1.53v4.91c0 .16.11.31.27.35.32.08.64-.15.64-.48V17.8l4.61-2.31V7.39l2.33-.93-.67 15.04c-.03.63-.54 1.11-1.17 1.11h-1.66c-.63 0-1.14-.48-1.17-1.11l-.45-9.76"/></svg>
+                        <p>Nenhuma racao cadastrada.<br>Adicione itens ao estoque!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = racao.map(item => {
+                const isLowStock = item.quantity <= item.minStock;
+                return `
+                    <div class="racao-item">
+                        <div class="racao-icon">
+                            <svg viewBox="0 0 24 24"><path d="M18.06 22.99h1.66c.84 0 1.53-.64 1.63-1.46L23 5.05l-5 2v5.87c0 .67-.39 1.24-.96 1.53l-3.55 1.77c-.57.29-.96.86-.96 1.53v4.91c0 .16.11.31.27.35.32.08.64-.15.64-.48V17.8l4.61-2.31V7.39l2.33-.93-.67 15.04c-.03.63-.54 1.11-1.17 1.11h-1.66c-.63 0-1.14-.48-1.17-1.11l-.45-9.76"/></svg>
+                        </div>
+                        <div class="racao-info">
+                            <h4>${item.name || item.type}</h4>
+                            <p>${item.type} - R$ ${item.price?.toFixed(2) || '0.00'}/kg</p>
+                        </div>
+                        <div class="racao-stock">
+                            <div class="racao-stock-value ${isLowStock ? 'stock-low' : 'stock-ok'}">${item.quantity}kg</div>
+                            <div class="racao-stock-label">${isLowStock ? 'Estoque baixo!' : 'Em estoque'}</div>
+                        </div>
+                        <div class="animal-actions">
+                            <button class="btn-icon btn-edit" onclick="editRacao('${item.id}')">
+                                <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                            </button>
+                            <button class="btn-icon btn-delete" onclick="deleteRacao('${item.id}')">
+                                <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openRacaoModal(editId = null) {
+            document.getElementById('racaoModal').classList.remove('hidden');
+            document.getElementById('racaoModalTitle').textContent = editId ? 'Editar Racao' : 'Adicionar Racao';
+            document.getElementById('editRacaoId').value = editId || '';
+
+            if (editId) {
+                const racao = getRacao();
+                const item = racao.find(r => r.id === editId);
+                if (item) {
+                    document.getElementById('racaoType').value = item.type;
+                    document.getElementById('racaoName').value = item.name || '';
+                    document.getElementById('racaoQuantity').value = item.quantity;
+                    document.getElementById('racaoMinStock').value = item.minStock;
+                    document.getElementById('racaoPrice').value = item.price || '';
+                }
+            } else {
+                document.getElementById('racaoType').value = 'Racao para Cabras Lactantes';
+                document.getElementById('racaoName').value = '';
+                document.getElementById('racaoQuantity').value = '';
+                document.getElementById('racaoMinStock').value = '10';
+                document.getElementById('racaoPrice').value = '';
+            }
+        }
+
+        function closeRacaoModal() {
+            document.getElementById('racaoModal').classList.add('hidden');
+        }
+
+        function saveRacao() {
+            const editId = document.getElementById('editRacaoId').value;
+            const type = document.getElementById('racaoType').value;
+            const name = document.getElementById('racaoName').value;
+            const quantity = parseFloat(document.getElementById('racaoQuantity').value);
+            const minStock = parseFloat(document.getElementById('racaoMinStock').value) || 10;
+            const price = parseFloat(document.getElementById('racaoPrice').value) || 0;
+
+            if (!type || !quantity) {
+                alert('Preencha os campos obrigatorios!');
+                return;
+            }
+
+            const racao = getRacao();
+
+            if (editId) {
+                const index = racao.findIndex(r => r.id === editId);
+                if (index !== -1) {
+                    racao[index] = { ...racao[index], type, name, quantity, minStock, price };
+                }
+            } else {
+                racao.push({
+                    id: Date.now().toString(),
+                    type,
+                    name,
+                    quantity,
+                    minStock,
+                    price,
+                    createdAt: new Date().toISOString()
+                });
+            }
+
+            saveRacaoData(racao);
+            loadRacao();
+            closeRacaoModal();
+        }
+
+        function editRacao(id) {
+            openRacaoModal(id);
+        }
+
+        function deleteRacao(id) {
+            if (!confirm('Tem certeza que deseja remover esta racao?')) return;
+            
+            let racao = getRacao();
+            racao = racao.filter(r => r.id !== id);
+            saveRacaoData(racao);
+            loadRacao();
+        }
+
+        // Funcoes de Relatorio
+        function getMonthlyReport() {
+            return JSON.parse(localStorage.getItem(`fagMonthlyReport_${currentUser.cpf}`) || '[]');
+        }
+
+        function saveMonthlyReport(report) {
+            localStorage.setItem(`fagMonthlyReport_${currentUser.cpf}`, JSON.stringify(report));
+        }
+
+        function updateMonthlyReport() {
+            const records = getMilkRecords();
+            const report = {};
+
+            records.forEach(record => {
+                const monthKey = record.date.substring(0, 7);
+                if (!report[monthKey]) {
+                    report[monthKey] = 0;
+                }
+                report[monthKey] += record.amount;
+            });
+
+            const reportArray = Object.entries(report)
+                .map(([month, total]) => ({ month, total }))
+                .sort((a, b) => a.month.localeCompare(b.month));
+
+            saveMonthlyReport(reportArray);
+        }
+
+        function loadReport() {
+            updateMonthlyReport();
+            const report = getMonthlyReport();
+            
+            // Grafico
+            const chartContainer = document.getElementById('monthlyChart');
+            
+            if (report.length === 0) {
+                chartContainer.innerHTML = `
+                    <div class="empty-state" style="width: 100%;">
+                        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+                        <p>Nenhum dado de producao ainda.<br>Registre a producao de leite para ver o grafico.</p>
+                    </div>
+                `;
+            } else {
+                const maxValue = Math.max(...report.map(r => r.total));
+                const last12 = report.slice(-12);
+
+                chartContainer.innerHTML = last12.map(item => {
+                    const height = maxValue > 0 ? (item.total / maxValue) * 150 : 0;
+                    const [year, month] = item.month.split('-');
+                    const monthNames = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+                    const label = `${monthNames[parseInt(month) - 1]}/${year.slice(2)}`;
+
+                    return `
+                        <div class="chart-bar-container">
+                            <div class="chart-bar" style="height: ${Math.max(height, 5)}px;">
+                                <span class="chart-bar-value">${item.total.toFixed(0)}L</span>
+                            </div>
+                            <span class="chart-bar-label">${label}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Tabela
+            const tableBody = document.getElementById('reportTableBody');
+            
+            if (report.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 30px;">Nenhum dado disponivel</td></tr>';
+                return;
+            }
+
+            const reversed = [...report].reverse();
+            tableBody.innerHTML = reversed.map((item, index) => {
+                const [year, month] = item.month.split('-');
+                const monthNames = ['Janeiro', 'Fevereiro', 'Marco', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+                const label = `${monthNames[parseInt(month) - 1]}/${year}`;
+
+                let variation = 0;
+                let trend = 'trend-neutral';
+                let trendText = 'Estavel';
+
+                if (index < reversed.length - 1) {
+                    const prevTotal = reversed[index + 1].total;
+                    variation = prevTotal > 0 ? ((item.total - prevTotal) / prevTotal) * 100 : 0;
+                    
+                    if (variation > 0) {
+                        trend = 'trend-up';
+                        trendText = 'Avanco';
+                    } else if (variation < 0) {
+                        trend = 'trend-down';
+                        trendText = 'Queda';
+                    }
+                }
+
+                return `
+                    <tr>
+                        <td>${label}</td>
+                        <td><strong>${item.total.toFixed(1)}L</strong></td>
+                        <td class="${trend}">${variation >= 0 ? '+' : ''}${variation.toFixed(1)}%</td>
+                        <td class="${trend}">${trendText}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Funcoes de Perfil
+        function loadProfile() {
+            if (!currentUser) return;
+
+            document.getElementById('profileName').textContent = currentUser.name;
+            document.getElementById('profileFarm').textContent = currentUser.farm;
+            document.getElementById('profileCpf').textContent = currentUser.cpf;
+            document.getElementById('profileFullName').textContent = currentUser.name;
+            document.getElementById('profileAge').textContent = currentUser.age + ' anos';
+            document.getElementById('profileFarmName').textContent = currentUser.farm;
+            document.getElementById('profileCity').textContent = currentUser.city;
+
+            // Estatisticas
+            const animals = getAnimals();
+            const records = getMilkRecords();
+            const report = getMonthlyReport();
+            const totalMilk = records.reduce((sum, r) => sum + r.amount, 0);
+
+            document.getElementById('profileTotalAnimals').textContent = animals.length;
+            document.getElementById('profileTotalMilk').textContent = totalMilk.toFixed(0) + 'L';
+            document.getElementById('profileMonths').textContent = report.length;
+        }
+
+        function openEditProfileModal() {
+            document.getElementById('editProfileModal').classList.remove('hidden');
+            document.getElementById('editProfileName').value = currentUser.name;
+            document.getElementById('editProfileAge').value = currentUser.age;
+            document.getElementById('editProfileFarm').value = currentUser.farm;
+            document.getElementById('editProfileCity').value = currentUser.city;
+        }
+
+        function closeEditProfileModal() {
+            document.getElementById('editProfileModal').classList.add('hidden');
+        }
+
+        function saveProfile() {
+            const name = document.getElementById('editProfileName').value;
+            const age = document.getElementById('editProfileAge').value;
+            const farm = document.getElementById('editProfileFarm').value;
+            const city = document.getElementById('editProfileCity').value;
+
+            if (!name || !age || !farm || !city) {
+                alert('Preencha todos os campos!');
+                return;
+            }
+
+            currentUser.name = name;
+            currentUser.age = parseInt(age);
+            currentUser.farm = farm;
+            currentUser.city = city;
+
+            // Atualizar no storage
+            const users = JSON.parse(localStorage.getItem('fagUsers') || '{}');
+            users[currentUser.cpf] = currentUser;
+            localStorage.setItem('fagUsers', JSON.stringify(users));
+            localStorage.setItem('fagCurrentUser', JSON.stringify(currentUser));
+
+            document.getElementById('welcomeUser').textContent = `Ola, ${currentUser.name.split(' ')[0]}!`;
+            document.getElementById('welcomeBannerText').textContent = `Ola, ${currentUser.name.split(' ')[0]}!`;
+            
+            loadProfile();
+            closeEditProfileModal();
+            alert('Perfil atualizado com sucesso!');
+        }
+
+        function exportData() {
+            const data = {
+                user: currentUser,
+                animals: getAnimals(),
+                milkRecords: getMilkRecords(),
+                weightRecords: getWeightRecords(),
+                racao: getRacao(),
+                monthlyReport: getMonthlyReport(),
+                exportedAt: new Date().toISOString()
+            };
+
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `fag_agroapp_${currentUser.cpf.replace(/\D/g, '')}_${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function deleteAccount() {
+            if (!confirm('ATENCAO: Esta acao ira excluir permanentemente sua conta e todos os dados. Deseja continuar?')) return;
+            if (!confirm('Tem certeza ABSOLUTA? Esta acao NAO pode ser desfeita!')) return;
+
+            const cpf = currentUser.cpf;
+            
+            // Remover dados do usuario
+            localStorage.removeItem(`fagAnimals_${cpf}`);
+            localStorage.removeItem(`fagMilkRecords_${cpf}`);
+            localStorage.removeItem(`fagWeightRecords_${cpf}`);
+            localStorage.removeItem(`fagRacao_${cpf}`);
+            localStorage.removeItem(`fagMonthlyReport_${cpf}`);
+            
+            // Remover usuario da lista
+            const users = JSON.parse(localStorage.getItem('fagUsers') || '{}');
+            delete users[cpf];
+            localStorage.setItem('fagUsers', JSON.stringify(users));
+
+            alert('Conta excluida com sucesso.');
+            logout();
+        }
+    </script>
+</body>
+</html>
